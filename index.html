@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cifras Music</title>
+<meta property="og:title" content="Cifras Music">
+<meta property="og:description" content="Toque para abrir as cifras.">
+<meta property="og:url" content="https://cifrasmusic.github.io/">
+<meta property="og:image" content="https://cifrasmusic.github.io/capa.jpg">
+<style>html,body{margin:0;height:100%;overflow:hidden}iframe{width:100%;height:100%;border:0}</style>
+</head>
+<body>
+<script>
+const SITE = 'https://script.google.com/macros/s/AKfycby5SNlMIiatgyrTh7CKycnJmha-fBFvu_mqCOWA69yD7_3zvH7w4Pni4vpfMnnfmfj1fQ/exec';
+const PORTARIA = 'https://script.google.com/macros/s/AKfycbzkAByTyZjpSOnb7OZt82sMwm_aMTjPFvRrW_yh9Q42NlKyuxxMIDXcuNz3doFyMg5S/exec';
+const p = new URLSearchParams(location.search);
+const lista = (p.get('lista') || '').replace(/[^a-zA-Z0-9]/g, '');
+let t = p.get('t');
+try { if (t) sessionStorage.setItem('t', t); else t = sessionStorage.getItem('t'); } catch (e) {}
+if (!t) location.replace(PORTARIA + (lista ? '?lista=' + lista : ''));
+else {
+  history.replaceState(null, '', location.pathname + (lista ? '?lista=' + lista : ''));
+  const f = document.createElement('iframe');
+  f.src = SITE + '?t=' + encodeURIComponent(t) + (lista ? '&lista=' + lista : '');
+  document.body.appendChild(f);
+}
+</script>
+</body>
+</html>
