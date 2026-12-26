@@ -8,22 +8,63 @@
 <meta property="og:description" content="Toque para abrir as cifras.">
 <meta property="og:url" content="https://cifrasmusic.github.io/">
 <meta property="og:image" content="https://cifrasmusic.github.io/CifrasMusic_Logo.jpeg">
-<style>html,body{margin:0;height:100%;overflow:hidden}iframe{width:100%;height:100%;border:0}</style>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui}
+iframe{width:100%;height:100%;border:0}
+#entrada{display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:60px;text-align:center}
+</style>
 </head>
 <body>
+<div id="entrada" hidden>
+  <h2>Cifras Music</h2>
+  <div id="botao"></div>
+  <div id="aviso"></div>
+  <a href="privacidade.html">Privacidade</a>
+</div>
 <script>
 const SITE = 'https://script.google.com/macros/s/AKfycby5SNlMIiatgyrTh7CKycnJmha-fBFvu_mqCOWA69yD7_3zvH7w4Pni4vpfMnnfmfj1fQ/exec';
-const PORTARIA = 'https://script.google.com/macros/s/AKfycbzkAByTyZjpSOnb7OZt82sMwm_aMTjPFvRrW_yh9Q42NlKyuxxMIDXcuNz3doFyMg5S/exec';
+const ID_CLIENTE = '678858512922-u15eh9oc4hh9f7952bjmpeur2224a5gh.apps.googleusercontent.com';
 const p = new URLSearchParams(location.search);
 const lista = (p.get('lista') || '').replace(/[^a-zA-Z0-9]/g, '');
-let t = p.get('t');
-try { if (t) sessionStorage.setItem('t', t); else t = sessionStorage.getItem('t'); } catch (e) {}
-if (!t) location.replace(PORTARIA + (lista ? '?lista=' + lista : ''));
-else {
+const entrada = document.getElementById('entrada'), aviso = document.getElementById('aviso');
+
+function valido(t) {
+  try { return JSON.parse(atob(t.split('.')[0].replace(/-/g, '+').replace(/_/g, '/'))).x > Date.now(); }
+  catch (e) { return false; }
+}
+function abrir(t) {
+  try { sessionStorage.setItem('t', t); } catch (e) {}
   history.replaceState(null, '', location.pathname + (lista ? '?lista=' + lista : ''));
+  entrada.remove();
   const f = document.createElement('iframe');
   f.src = SITE + '?t=' + encodeURIComponent(t) + (lista ? '&lista=' + lista : '');
   document.body.appendChild(f);
+}
+async function receber(r) {
+  aviso.textContent = 'Entrando…';
+  try {
+    const resposta = await (await fetch(SITE, { method: 'POST', body: r.credential, credentials: 'omit' })).json();
+    if (resposta.token) abrir(resposta.token);
+    else aviso.textContent = resposta.erro;
+  } catch (e) {
+    aviso.textContent = 'Falha na conexão. Tente novamente.';
+  }
+}
+function iniciar() {
+  google.accounts.id.initialize({ client_id: ID_CLIENTE, callback: receber });
+  google.accounts.id.renderButton(document.getElementById('botao'),
+    { theme: 'outline', size: 'large', text: 'signin_with', locale: 'pt-BR' });
+}
+let token = p.get('t');
+try { token = token || sessionStorage.getItem('t'); } catch (e) {}
+if (token && valido(token)) abrir(token);
+else {
+  entrada.hidden = false;
+  const s = document.createElement('script');
+  s.src = 'https://accounts.google.com/gsi/client';
+  s.onload = iniciar;
+  s.onerror = () => aviso.textContent = 'Não foi possível carregar o login.';
+  document.head.appendChild(s);
 }
 </script>
 </body>
