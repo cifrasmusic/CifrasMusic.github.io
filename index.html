@@ -9,17 +9,29 @@
 <meta property="og:url" content="https://cifrasmusic.github.io/">
 <meta property="og:image" content="https://cifrasmusic.github.io/CifrasMusic_Logo.jpeg">
 <style>
-html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui}
+html,body{margin:0;height:100%;overflow:hidden;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 iframe{width:100%;height:100%;border:0}
-#entrada{display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:60px;text-align:center}
+#entrada{box-sizing:border-box;position:relative;display:flex;min-height:100%;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 45%,#182840 0,#091425 52%,#07101e 100%);color:#fff;text-align:center}
+#cartao{box-sizing:border-box;width:min(100%,390px);padding:38px 34px 26px;border:1px solid #ffffff18;border-radius:24px;background:#101d32f2;box-shadow:0 24px 70px #0007}
+#marca{font-size:58px;line-height:1;color:#e5b339;margin-bottom:18px}
+#entrada h1{font-size:32px;letter-spacing:-.04em;margin:0 0 14px}
+#entrada p{color:#aab5c6;font-size:14px;line-height:1.55;margin:0 0 24px}
+#botao{display:flex;justify-content:center;min-height:44px}
+#aviso{min-height:20px;color:#f3c861;font-size:13px;margin-top:12px}
+#privacidade{display:inline-block;margin-top:22px;padding-top:18px;border-top:1px solid #ffffff12;width:100%;color:#aab5c6;font-size:13px}
+#privacidade:hover{color:#e5b339}
 </style>
 </head>
 <body>
 <div id="entrada" hidden>
-  <h2>Cifras Music</h2>
-  <div id="botao"></div>
-  <div id="aviso"></div>
-  <a href="privacidade.html">Privacidade</a>
+  <main id="cartao">
+    <div id="marca" aria-hidden="true">♫</div>
+    <h1><span>Cifras</span><span style="color:#E5B339">Music</span></h1>
+    <p>Acesse o repertório e as cifras da igreja.</p>
+    <div id="botao" aria-label="Entrar com Google"></div>
+    <div id="aviso" role="status"></div>
+    <a id="privacidade" href="privacidade.html">Privacidade</a>
+  </main>
 </div>
 <script>
 const SITE = 'https://script.google.com/macros/s/AKfycby5SNlMIiatgyrTh7CKycnJmha-fBFvu_mqCOWA69yD7_3zvH7w4Pni4vpfMnnfmfj1fQ/exec';
